@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Inicio | Brutus Burger{% endblock %}
+
+{% block content %}
+{% if estadisticas %}
+<section class="stats-strip" aria-label="Resumen del negocio">
+    <div class="stat-card">
+        <span class="stat-label">Ventas hoy</span>
+        <strong class="stat-value">{{ estadisticas.ventas_hoy_count }}</strong>
+        <span class="stat-sub">${{ estadisticas.ventas_hoy_total|floatformat:2 }}</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Ventas del mes</span>
+        <strong class="stat-value">{{ estadisticas.ventas_mes_count }}</strong>
+        <span class="stat-sub">${{ estadisticas.ventas_mes_total|floatformat:2 }}</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Productos</span>
+        <strong class="stat-value">{{ estadisticas.productos_disponibles }}</strong>
+        <span class="stat-sub">disponibles / {{ estadisticas.productos_total }} total</span>
+    </div>
+    <div class="stat-card stat-card-actions">
+        <a class="btn" href="{% url 'venta_crear' %}">Registrar venta</a>
+        <a class="btn btn-light" href="{% url 'producto_reporte' %}">Ver reportes</a>
+    </div>
+</section>
+{% elif user.is_authenticated %}
+<section class="card notice-card">
+    <p><strong>Cuenta de invitado.</strong> Solo el personal con permisos de administración ve el panel de ventas y la gestión de productos. Si necesitas acceso, pide a un administrador que marque tu usuario como <em>staff</em> en el admin de Django.</p>
+</section>
+{% endif %}
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="tag">Bienvenido, {{ user.username }}</p>
+        <h2>La hamburguesa mas brutal de Monteria</h2>
+        <p>Pan artesanal, carne jugosa y sabor unico para compartir en familia y amigos.</p>
+        <a href="#menu" class="btn">Ver menu destacado</a>
+    </div>
+</section>
+
+<section id="menu" class="section">
+    <h3>Menu destacado</h3>
+    <div class="filtros">
+        <input id="buscar-producto" class="input" type="text" placeholder="Buscar hamburguesa...">
+        <select id="filtro-categoria" class="input">
+            <option value="">Todas las categorias</option>
+            {% for categoria in categorias %}
+                <option value="{{ categoria.id }}">{{ categoria.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div id="productos-container" class="grid">
+        {% for producto in productos %}
+            <article class="card item">
+                {% if producto.imagen_url %}
+                    <img src="{{ producto.imagen_url }}" alt="{{ producto.nombre }}" class="product-image">
+                {% endif %}
+                <h4>{{ producto.nombre }}</h4>
+                <p>{{ producto.descripcion }}</p>
+                <p class="category">{{ producto.categoria|default:"Sin categoria" }}</p>
+                <span class="price">${{ producto.precio|floatformat:2 }}</span>
+            </article>
+        {% empty %}
+            <article class="card item">
+                <h4>Aun no hay productos cargados</h4>
+                <p>Entra al admin y agrega productos con su descripcion, precio e imagen.</p>
+                <span class="price">Admin: /admin</span>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <h3>Nosotros</h3>
+    <div class="card">
+        <p>
+            Brutus Burger nace en Monteria, Cordoba, con la idea de preparar hamburguesas
+            con ingredientes frescos, sabor local y una experiencia inolvidable.
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <h3>Horarios y sede</h3>
+    <div class="card">
+        <p>Lunes a domingo: 5:00 p.m. - 11:00 p.m.</p>
+        <p>Monteria, Cordoba - Colombia</p>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/productos.js' %}" defer></script>
+{% endblock %}

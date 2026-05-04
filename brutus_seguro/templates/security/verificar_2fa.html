@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Verificación 2FA | Brutus Burger{% endblock %}
+
+{% block content %}
+<section class="card security-card security-card--center">
+    <h2>Verificación en dos pasos</h2>
+    <p class="text-muted-sm mb-lg">
+        Hola <strong>{{ usuario }}</strong>, abre tu app autenticadora
+        y escribe el código de 6 dígitos.
+    </p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="flash {{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post" class="form">
+        {% csrf_token %}
+        <div class="field-stack">
+            <label class="field-label-block">Código de verificación</label>
+            {{ form.codigo }}
+            {% if form.codigo.errors %}
+                <p class="field-error">{{ form.codigo.errors.0 }}</p>
+            {% endif %}
+            <p class="text-muted-xs">El código cambia cada 30 segundos.</p>
+        </div>
+        <button type="submit" class="btn btn-block">Verificar</button>
+    </form>
+
+    <p class="security-back">
+        <a href="{% url 'login_seguro' %}" class="link-muted">
+            ← Volver al inicio de sesión
+        </a>
+    </p>
+</section>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Configurar 2FA | Brutus Burger{% endblock %}
+
+{% block content %}
+<section class="card security-card security-card--wide">
+    <h2>Autenticación de dos factores (2FA)</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="flash {{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    {% if ya_activo %}
+        <div class="banner-ok">
+            El 2FA está <strong>activo</strong> en tu cuenta.
+        </div>
+    {% else %}
+        <div class="banner-warn">
+            El 2FA <strong>no está activado</strong>. Sigue los pasos para proteger tu cuenta.
+        </div>
+    {% endif %}
+
+    <h3 class="h3-spaced">Paso 1 – Escanea el código QR</h3>
+    <p class="text-muted-sm">
+        Abre <strong>Google Authenticator</strong>, <strong>Authy</strong> u otra app compatible
+        y escanea este código:
+    </p>
+
+    <div class="qr-wrap">
+        {{ qr_svg|safe }}
+    </div>
+
+    <details class="details-2fa">
+        <summary class="details-2fa-summary">¿No puedes escanear? Usa la clave manual</summary>
+        <code class="code-block">{{ clave_manual }}</code>
+    </details>
+
+    <h3>Paso 2 – Confirma con un código</h3>
+    <p class="text-muted-sm">
+        Escribe el código de 6 dígitos que muestra tu app para activar el 2FA:
+    </p>
+
+    <form method="post" class="form">
+        {% csrf_token %}
+        <div class="field-stack">
+            {{ form.codigo }}
+            {% if form.codigo.errors %}
+                <p class="field-error">{{ form.codigo.errors.0 }}</p>
+            {% endif %}
+        </div>
+        <button type="submit" class="btn">Activar 2FA</button>
+    </form>
+
+    {% if ya_activo %}
+        <hr class="hr-fade">
+        <h3 class="danger-zone-title">Zona de peligro</h3>
+        <p class="text-muted-sm">
+            Desactivar el 2FA reduce la seguridad de tu cuenta.
+        </p>
+        <form method="post" action="{% url 'desactivar_2fa' %}"
+              class="form"
+              onsubmit="return confirm('¿Seguro que quieres desactivar el 2FA?')">
+            {% csrf_token %}
+            <label for="id_password_desactivar" class="field-label-block">Contraseña actual</label>
+            <input type="password" name="password" id="id_password_desactivar" required
+                   class="input" autocomplete="current-password"
+                   placeholder="Confirma con tu contraseña">
+            <button type="submit" class="btn btn-danger-zone">Desactivar 2FA</button>
+        </form>
+    {% endif %}
+
+    <p class="security-back">
+        <a href="{% url 'home' %}" class="link-muted">← Volver al inicio</a>
+    </p>
+</section>
+{% endblock %}

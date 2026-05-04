@@ -1,0 +1,17 @@
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="pagination" aria-label="Paginación">
+    {% if page_obj.has_previous %}
+        <a class="btn btn-light" rel="prev"
+           href="?page={{ page_obj.previous_page_number }}{{ extra_query }}">← Anterior</a>
+    {% else %}
+        <span class="btn btn-light pagination-btn--off" aria-disabled="true">← Anterior</span>
+    {% endif %}
+    <span class="pagination-meta">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+        <a class="btn btn-light" rel="next"
+           href="?page={{ page_obj.next_page_number }}{{ extra_query }}">Siguiente →</a>
+    {% else %}
+        <span class="btn btn-light pagination-btn--off" aria-disabled="true">Siguiente →</span>
+    {% endif %}
+</nav>
+{% endif %}

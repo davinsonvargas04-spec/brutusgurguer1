@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="card form-card">
+        <h2>{{ titulo }}</h2>
+        <form method="post" class="form" id="producto-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <img id="preview-link" class="product-image" alt="Vista previa de imagen" style="display:none;">
+            <button type="submit" class="btn">Guardar</button>
+            <a href="{% url 'producto_lista' %}" class="btn btn-light">Volver</a>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/productos.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Gestion de productos{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="row-between">
+        <h2>Gestion de productos</h2>
+        <a href="{% url 'producto_crear' %}" class="btn">Nuevo producto</a>
+    </div>
+    <div class="table-wrap card">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Imagen</th>
+                    <th>Nombre</th>
+                    <th>Categoria</th>
+                    <th>Precio</th>
+                    <th>Disponible</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for producto in productos %}
+                    <tr>
+                        <td>
+                            {% if producto.imagen_url %}
+                                <img class="mini" src="{{ producto.imagen_url }}" alt="{{ producto.nombre }}">
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>{{ producto.nombre }}</td>
+                        <td>{{ producto.categoria|default:"Sin categoria" }}</td>
+                        <td>${{ producto.precio|floatformat:2 }}</td>
+                        <td>{% if producto.disponible %}Si{% else %}No{% endif %}</td>
+                        <td>
+                            <a class="action-link" href="{% url 'producto_editar' producto.id %}">Editar</a>
+                            <a class="action-link danger-link" href="{% url 'producto_eliminar' producto.id %}">Eliminar</a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6">No hay productos registrados.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include "partials/pagination.html" with page_obj=page_obj extra_query=extra_query %}
+</section>
+{% endblock %}

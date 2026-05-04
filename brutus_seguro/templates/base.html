@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block meta_description %}Brutus Burger — hamburguesas en Montería, gestión de menú y ventas.{% endblock %}">
+    <meta name="theme-color" content="#0b1120">
+    <title>{% block title %}Brutus Burger{% endblock %}</title>
+    <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+    <header class="header">
+        <h1><a href="{% url 'home' %}" class="brand">Brutus Burger</a></h1>
+        {% if user.is_authenticated %}
+            <nav class="nav" aria-label="Principal">
+                <a href="{% url 'home' %}">Inicio</a>
+                {% if user.is_staff %}
+                    <a href="{% url 'producto_lista' %}">Gestión productos</a>
+                    <a href="{% url 'venta_lista' %}">Ventas</a>
+                    <a href="{% url 'producto_reporte' %}">Reportes</a>
+                    <a href="{% url 'admin:index' %}">Admin</a>
+                    <a href="{% url 'configurar_2fa' %}" title="Seguridad">2FA</a>
+                {% endif %}
+            </nav>
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn">Cerrar sesion</button>
+            </form>
+        {% endif %}
+    </header>
+
+    <main id="contenido-principal" class="main-content" tabindex="-1">
+        {% if messages %}
+            <section class="messages">
+                {% for message in messages %}
+                    <p class="flash {{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            </section>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>Brutus Burger · Montería, Córdoba · Colombia</p>
+        <p class="footer-credits">Juan Diego Ortiz, Davinson Martínez, Juan Diego Salgado, Javier Vega, Miguel Córdoba</p>
+        <p class="footer-meta"><a href="{% url 'robots_txt' %}">robots.txt</a></p>
+    </footer>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,42 @@
+:root {
+    --bb-bg: #0f172a;
+    --bb-accent: #f97316;
+    --bb-accent-dark: #ea580c;
+}
+
+#header {
+    background: linear-gradient(90deg, #0f172a, #1e293b);
+    color: #fff;
+}
+
+#branding h1 a,
+#branding h1 {
+    color: #fff;
+    font-weight: 700;
+}
+
+div.breadcrumbs {
+    background: #1e293b;
+}
+
+a:link, a:visited {
+    color: #d9480f;
+}
+
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+    background: var(--bb-accent);
+    border-radius: 8px;
+    border: none;
+}
+
+.button:hover, input[type=submit]:hover, input[type=button]:hover, .submit-row input:hover, a.button:hover {
+    background: var(--bb-accent-dark);
+}
+
+.module h2, .module caption, .inline-group h2 {
+    background: #111827;
+}
+
+#content {
+    max-width: 1200px;
+}

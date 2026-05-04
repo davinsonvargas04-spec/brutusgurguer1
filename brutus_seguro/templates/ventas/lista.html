@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Ventas{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="row-between">
+        <h2>Registro de ventas</h2>
+        <a href="{% url 'venta_crear' %}" class="btn">Nueva venta</a>
+    </div>
+
+    <form method="get" class="card filtros-ventas" role="search" aria-label="Filtrar ventas por fecha">
+        <div class="filtros-reportes">
+            <div>
+                <label for="id_desde">Desde</label>
+                <input class="input" type="date" id="id_desde" name="desde" value="{{ filtro_desde }}">
+            </div>
+            <div>
+                <label for="id_hasta">Hasta</label>
+                <input class="input" type="date" id="id_hasta" name="hasta" value="{{ filtro_hasta }}">
+            </div>
+            <div class="filtro-actions">
+                <button type="submit" class="btn">Filtrar</button>
+                <a href="{% url 'venta_lista' %}" class="btn btn-light">Limpiar</a>
+            </div>
+        </div>
+    </form>
+
+    <div class="table-wrap card">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Precio unitario</th>
+                    <th>Total</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for venta in ventas %}
+                    <tr>
+                        <td>{{ venta.fecha_venta }}</td>
+                        <td>{{ venta.producto.nombre }}</td>
+                        <td>{{ venta.cantidad }}</td>
+                        <td>${{ venta.precio_unitario|floatformat:2 }}</td>
+                        <td><strong>${{ venta.total|floatformat:2 }}</strong></td>
+                        <td>
+                            <a class="action-link" href="{% url 'venta_editar' venta.pk %}">Editar</a>
+                            <a class="action-link danger-link" href="{% url 'venta_eliminar' venta.pk %}">Eliminar</a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="6">No hay ventas registradas.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% include "partials/pagination.html" with page_obj=page_obj extra_query=extra_query %}
+</section>
+{% endblock %}

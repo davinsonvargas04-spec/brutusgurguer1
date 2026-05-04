@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio de sesión seguro | Brutus Burger{% endblock %}
+
+{% block content %}
+<section class="card security-card">
+    <h2>Inicio de sesión</h2>
+    <p class="text-muted-sm">Solo para administradores del sistema.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="flash {{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post" class="form">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="field-stack">
+                <label class="field-label-block">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <p class="field-error">{{ field.errors.0 }}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-block">Ingresar</button>
+    </form>
+
+    <p class="security-footnote">
+        ⚠️ La cuenta se bloquea tras 5 intentos fallidos durante 15 minutos.
+    </p>
+</section>
+{% endblock %}

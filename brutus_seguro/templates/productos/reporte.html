@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}Reportes de productos{% endblock %}
+
+{% block content %}
+<section class="section">
+    <h2>Reportes y consulta</h2>
+    <div class="grid report-grid">
+        <article class="card">
+            <h3>Total de productos</h3>
+            <p class="big">{{ resumen.total_productos }}</p>
+        </article>
+        <article class="card">
+            <h3>Precio promedio</h3>
+            <p class="big">${{ resumen.precio_promedio|floatformat:2 }}</p>
+        </article>
+        <article class="card">
+            <h3>Ganancias filtradas</h3>
+            <p class="big">${{ ganancias.total_ganancias|floatformat:2 }}</p>
+        </article>
+        <article class="card">
+            <h3>Cantidad de ventas</h3>
+            <p class="big">{{ ganancias.total_ventas|default:"0" }}</p>
+        </article>
+    </div>
+</section>
+
+<section class="section">
+    <div class="card">
+        <h3>Filtrar ganancias</h3>
+        <form method="get" class="filtros filtros-reportes">
+            <div>
+                <label for="dia">Por dia</label>
+                <input class="input" type="date" id="dia" name="dia" value="{{ filtro_dia }}">
+            </div>
+            <div>
+                <label for="mes">Por mes</label>
+                <input class="input" type="month" id="mes" name="mes" value="{{ filtro_mes }}">
+            </div>
+            <div class="filtro-actions">
+                <button class="btn" type="submit">Aplicar filtro</button>
+                <a class="btn btn-light" href="{% url 'producto_reporte' %}">Limpiar</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="section">
+    <div class="card">
+        <h3>Productos por categoria</h3>
+        <ul>
+            {% for fila in reporte %}
+                <li>{{ fila.categoria__nombre|default:"Sin categoria" }}: {{ fila.total }}</li>
+            {% empty %}
+                <li>Aun no hay datos para mostrar.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<section class="section">
+    <div class="card">
+        <h3>Ganancias por mes (ultimos 6 meses)</h3>
+        <ul>
+            {% for fila in ganancias_mes %}
+                <li>{{ fila.mes|date:"Y-m" }}: ${{ fila.total|floatformat:2 }}</li>
+            {% empty %}
+                <li>No hay ventas para calcular ganancias mensuales.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<section class="section">
+    <div class="card table-wrap">
+        <h3>Ventas del filtro</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for venta in ventas_filtradas %}
+                    <tr>
+                        <td>{{ venta.fecha_venta }}</td>
+                        <td>{{ venta.producto.nombre }}</td>
+                        <td>{{ venta.cantidad }}</td>
+                        <td>${{ venta.total|floatformat:2 }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4">No hay ventas para el filtro seleccionado.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

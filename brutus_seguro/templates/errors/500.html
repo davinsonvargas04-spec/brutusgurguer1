@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Error interno{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="card">
+        <h2>Error 500</h2>
+        <p>Ocurrio un error interno del servidor. Intenta de nuevo en unos minutos.</p>
+        <a class="btn" href="{% url 'home' %}">Volver al inicio</a>
+    </div>
+</section>
+{% endblock %}

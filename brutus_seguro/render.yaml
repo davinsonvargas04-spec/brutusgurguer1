@@ -1,0 +1,30 @@
+# Blueprint Render — https://render.com/docs/blueprint-spec
+#
+# 1. Crea antes una base "PostgreSQL" en Render (mismo dashboard).
+# 2. En el Web Service, variable DATABASE_URL = Internal Database URL de esa base.
+# 3. Tras el primer deploy: Shell del servicio → python manage.py createsuperuser
+
+services:
+  - type: web
+    name: brutus-burger-web
+    runtime: python
+    region: oregon
+    plan: free
+    rootDir: .
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput --clear
+    preDeployCommand: python manage.py migrate --noinput
+    startCommand: gunicorn brutus_django.wsgi:application --bind 0.0.0.0:$PORT
+    healthCheckPath: /healthz/
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: SECURE_COOKIES
+        value: "1"
+      - key: SECURE_SSL_REDIRECT
+        value: "true"
